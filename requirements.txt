@@ -2,3 +2,4 @@ sentence-transformers
 numpy
 langdetect
 regex
+openpyxl

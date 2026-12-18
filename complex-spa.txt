@@ -1,0 +1,13 @@
+La accesibilidad digital garantiza que los sitios web y las aplicaciones puedan ser utilizados por todas las personas, lo que mejora la experiencia de usuario con independencia de sus capacidades o dispositivos.
+
+Los encabezados claros resultan fundamentales para la lectura. Los enlaces descriptivos y un contraste de color adecuado también son esenciales.
+
+Cuando un sistema proporciona texto alternativo para las imágenes, los lectores de pantalla pueden describir el contenido visual con precisión. Los usuarios con baja visión se benefician de una estructura coherente. Por su parte, la navegación por teclado permite un control completo sin necesidad de ratón.
+
+Para empezar, audita tus páginas actuales, identifica las etiquetas que faltan, corrige las relaciones de contraste y prueba todo con tecnología de asistencia.
+
+También debemos priorizar el rendimiento. Los tiempos de carga rápidos ayudan a los usuarios con conexiones lentas, la adaptabilidad móvil garantiza que el texto sea legible en pantallas pequeñas y las pruebas periódicas con usuarios descubren barreras reales que las herramientas automáticas suelen pasar por alto.
+
+Nota: Esta guía de referencia se actualiza trimestralmente según las directrices WCAG vigentes.
+
+La documentación debe mantenerse concisa y actualizada tras cada versión importante.

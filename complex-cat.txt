@@ -1,0 +1,13 @@
+L'accessibilitat digital garanteix que els llocs web i les aplicacions puguin ser utilitzats per tothom. Aquest compromís millora l'experiència d'usuari independentment de la capacitat o el dispositiu.
+
+Els encapçalaments clars i els enllaços descriptius són essencials. Un contrast de color adequat també és imprescindible per a la llegibilitat.
+
+Quan un sistema proporciona text alternatiu per a les imatges, els lectors de pantalla poden descriure el contingut visual amb precisió i els usuaris amb baixa visió es beneficien d'una estructura coherent. La navegació per teclat permet un control total sense ratolí.
+
+Per començar, audita les teves pàgines existents. Identifica les etiquetes que falten. Corregeix les relacions de contrast. Prova-ho tot amb tecnologia d'assistència.
+
+També hem de prioritzar el rendiment i els temps de càrrega ràpids per ajudar els usuaris amb connexions lentes. A més, l'adaptabilitat mòbil garanteix que el text sigui llegible en pantalles petites. Finalment, les proves periòdiques amb usuaris descobreixen barreres reals que les eines automàtiques solen passar per alt.
+
+Avís: Aquest document ha estat adaptat per a la prova multilingüe en català.
+
+La documentació ha de mantenir-se concisa. S'ha d'actualitzar després de cada versió important.

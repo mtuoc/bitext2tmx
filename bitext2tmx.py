@@ -204,8 +204,90 @@ class SrxSegmenter:
         return segments
 
 
+def _second_pass_merge_gaps(aligned_src, aligned_tgt, model, max_merge=4, min_improvement=0.01):
+    """
+    Segona passada amb look-ahead: només s'executa si hi ha cel·les buides.
+    Si una fila parella té buits adjacents (esquerra o dreta), prova d'absorbir
+    1, 2 o 3 frases seguides de cop i aplica la combinació amb millor similitud LaBSE.
+    """
+    if not any(not s or not t for s, t in zip(aligned_src, aligned_tgt)):
+        return aligned_src, aligned_tgt
+
+    src = list(aligned_src)
+    tgt = list(aligned_tgt)
+
+    def cos_sim(text_a, text_b):
+        embs = model.encode([text_a, text_b], normalize_embeddings=True, show_progress_bar=False)
+        return float(embs[0] @ embs[1])
+
+    changed = True
+    while changed:
+        changed = False
+        i = 0
+        while i < len(src):
+            s_cur, t_cur = src[i], tgt[i]
+            if not s_cur or not t_cur:
+                i += 1
+                continue
+
+            best_score = cos_sim(s_cur, t_cur) + min_improvement
+            best_action = None  # (direction, k, new_s, new_t)
+
+            for direction in (1, -1):
+                orphans_t = []
+                orphans_s = []
+                for step in range(1, max_merge):
+                    j = i + direction * step
+                    if not (0 <= j < len(src)):
+                        break
+                    s_adj, t_adj = src[j], tgt[j]
+
+                    # Orfes al DESTÍ (0:1) -> provar 1:2, 1:3, 1:4
+                    if not s_adj and t_adj and not orphans_s:
+                        orphans_t.append(t_adj)
+                        seq = [t_cur] + orphans_t if direction == 1 else list(reversed(orphans_t)) + [t_cur]
+                        cand_t = " ".join(seq).strip()
+                        sc = cos_sim(s_cur, cand_t)
+                        if sc > best_score:
+                            best_score = sc
+                            best_action = (direction, len(orphans_t), s_cur, cand_t)
+
+                    # Orfes a l'ORIGEN (1:0) -> provar 2:1, 3:1, 4:1
+                    elif s_adj and not t_adj and not orphans_t:
+                        orphans_s.append(s_adj)
+                        seq = [s_cur] + orphans_s if direction == 1 else list(reversed(orphans_s)) + [s_cur]
+                        cand_s = " ".join(seq).strip()
+                        sc = cos_sim(cand_s, t_cur)
+                        if sc > best_score:
+                            best_score = sc
+                            best_action = (direction, len(orphans_s), cand_s, t_cur)
+                    else:
+                        break
+
+            if best_action is not None:
+                direction, k, new_s, new_t = best_action
+                src[i] = new_s
+                tgt[i] = new_t
+                if direction == 1:
+                    del src[i + 1 : i + 1 + k]
+                    del tgt[i + 1 : i + 1 + k]
+                else:
+                    del src[i - k : i]
+                    del tgt[i - k : i]
+                    i -= k
+                changed = True
+            else:
+                i += 1
+
+    return src, tgt
+
+
 def align_with_labse(src_list, tgt_list, model):
-    """Aligns src_list and tgt_list using LaBSE embeddings + dynamic programming."""
+    """
+    Two-pass aligner using LaBSE embeddings:
+      - Pass 1: Dynamic programming for 1:1, 2:1, 1:2, 1:0 and 0:1.
+      - Pass 2: Look-ahead merge ONLY where empty cells remain (handles 1:3, 1:4, 3:1, 4:1).
+    """
     import numpy as np
 
     src = [s.strip() for s in src_list if s.strip()]
@@ -232,8 +314,9 @@ def align_with_labse(src_list, tgt_list, model):
     sim_2_1 = emb_src_pairs @ emb_tgt.T
     sim_1_2 = emb_src @ emb_tgt_pairs.T
 
-    SKIP_PENALTY = 0.25
-    MERGE_PENALTY = 0.08
+    # Valors clau ajustats perquè no deixi buits innecessaris
+    SKIP_PENALTY = 0.05
+    MERGE_PENALTY = 0.10
 
     dp = np.full((n + 1, m + 1), -1e9, dtype=np.float32)
     bt = {}
@@ -298,6 +381,11 @@ def align_with_labse(src_list, tgt_list, model):
 
     aligned_src.reverse()
     aligned_tgt.reverse()
+
+    aligned_src, aligned_tgt = _second_pass_merge_gaps(
+        aligned_src, aligned_tgt, model, max_merge=4, min_improvement=0.01
+    )
+
     return aligned_src, aligned_tgt
 
 
@@ -657,7 +745,7 @@ class Bitext2TmxApp:
         tmx = ET.Element("tmx", version="1.4")
         ET.SubElement(tmx, "header", {
             "creationtool": "Bitext2TMX Python",
-            "creationtoolversion": "2.5",
+            "creationtoolversion": "2.6",
             "datatype": "PlainText",
             "segtype": "sentence",
             "adminlang": "en",

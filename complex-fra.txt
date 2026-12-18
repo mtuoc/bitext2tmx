@@ -1,0 +1,11 @@
+L'accessibilité numérique garantit que les sites web et les applications puissent être utilisés par tous, ce qui améliore l'expérience utilisateur quelles que soient les capacités ou l'appareil.
+
+Des titres clairs sont essentiels. Les liens descriptifs facilitent la lecture. Un bon contraste des couleurs reste tout aussi indispensable.
+
+Lorsqu'un système fournit un texte alternatif pour les images, les lecteurs d'écran peuvent décrire le contenu visuel avec précision, les utilisateurs malvoyants bénéficient d'une structure cohérente et la navigation au clavier permet un contrôle total sans souris.
+
+Pour commencer, auditez vos pages existantes, identifiez les étiquettes manquantes, corrigez les rapports de contraste et testez le tout avec des technologies d'assistance.
+
+Nous devons également donner la priorité aux performances : des temps de chargement rapides aident les utilisateurs disposant d'une connexion lente. En outre, l'adaptabilité mobile garantit la lisibilité du texte sur les petits écrans, tandis que les tests utilisateurs réguliers révèlent de véritables obstacles souvent ignorés par les outils automatisés.
+
+La documentation doit rester concise et être mise à jour après chaque version majeure.

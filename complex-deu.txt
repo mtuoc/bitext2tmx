@@ -1,0 +1,13 @@
+Digitale Barrierefreiheit stellt sicher, dass Websites und Anwendungen von jedem genutzt werden können. Dieses Engagement verbessert das Nutzererlebnis unabhängig von Fähigkeiten oder Gerät.
+
+Klare Überschriften, beschreibende Links und ein angemessener Farbkontrast sind für die Lesbarkeit unerlässlich.
+
+Wenn ein System Alternativtexte für Bilder bereitstellt, können Screenreader visuelle Inhalte präzise beschreiben. Nutzer mit eingeschränktem Sehvermögen profitieren von einer konsistenten Struktur. Die Tastaturnavigation ermöglicht die vollständige Steuerung ohne Maus.
+
+Um zu beginnen, überprüfen Sie Ihre bestehenden Seiten und identifizieren Sie fehlende Beschriftungen. Korrigieren Sie die Kontrastverhältnisse und testen Sie alles mit assistiven Technologien.
+
+Wir müssen auch die Leistung priorisieren. Schnelle Ladezeiten helfen Nutzern mit langsamen Verbindungen. Zudem sorgt die mobile Anpassungsfähigkeit dafür, dass Texte auf kleinen Bildschirmen lesbar bleiben. Schließlich decken regelmäßige Nutzertests reale Hürden auf, die automatisierte Tools oft übersehen.
+
+Hinweis: Die deutschen Richtlinien folgen der BITV 2.0.
+
+Die Dokumentation sollte prägnant bleiben und nach jedem größeren Release aktualisiert werden.
