@@ -153,4 +153,141 @@ Place `lid.176.bin` next to the executable/script, or select its path manually f
 ### 🚀 How `Bitext2TMX` Works (2 documents)
 1. *(Optional)* Go to the **`Config`** tab to choose the language detector (`langdetect` or `fasttext` + path to `lid.176.bin`) and the SRX file (`segment.srx` by default).
 2. Click **`Open files`** and select the **source** and **target** files (`.txt`, `.docx`, or `.odt`), or **`Open CSV/XLSX/ODS`** to resume a saved project.
-3. Verify (and manually edit if needed) the detected languages in `Source lang` and `Target
+3. Verify (and manually edit if needed) the detected languages in `Source lang` and `Target lang`.
+4. Click **`Auto-align (LaBSE)`** to automatically reorder and merge rows.
+5. Review and fine-tune manually using `Join with next`, `Split at cursor`, `Insert blank`, `Delete & shift up`, `Apply text`, `Undo`, `Delete row`, or `Remove empty rows`.
+6. *(Optional)* Click **`Rescore`** to check the language and cosine similarity of every segment and paragraph.
+7. Save the result with **`Save TMX`** or **`Export CSV/XLSX/ODS`** (exports both segment and paragraph levels).
+8. Click **`Close / New`** whenever you want to start a new project from scratch.
+
+### 🌐 How `MultiText2TMX` Works (N documents)
+1. *(Optional)* Go to the **`Config`** tab to choose the language detector (`langdetect` or `fasttext` + path to `lid.176.bin`) and the SRX file.
+2. Click **`Add document(s)...`** to add two or more documents to the list (or **`Open CSV/XLSX/ODS`** to resume a multilingual project).
+3. If you need to change a document's detected language, select it and click **`Change lang...`** (or double-click it).
+4. Choose which document will act as the anchor in the **`Pivot (alignment anchor)`** dropdown.
+5. Click **`Auto-align ALL (LaBSE)`** to align all languages against the *pivot* while keeping both segments and paragraphs synchronized.
+6. Use **`Left view`** and **`Right view`** to select which language pair you want to review or edit at any moment.
+7. *(Optional)* Click **`Rescore`** to verify the language and cosine similarity of every segment and paragraph against the selected *pivot*.
+8. Save the result with **`Save TMX`** (multilingual TMX 1.4) or **`Export CSV/XLSX/ODS`**.
+
+### 🛠️ Requirements, Running from Source & Building
+- **Python 3.10 or higher** (3.11 recommended) with `tkinter` included.
+
+```bash
+# Core dependencies (langdetect and SRX segmentation)
+pip install langdetect regex
+
+# Optional dependency for FastText language detection (NumPy 2.x compatible)
+pip install fasttext-wheel
+
+# Dependencies for LaBSE auto-alignment and Rescore
+pip install sentence-transformers numpy
+
+# Dependencies for Excel (.xlsx) and LibreOffice/OpenOffice Calc (.ods) export/import
+pip install openpyxl odfpy
+
+# Run the applications
+python bitext2tmx.py
+python multitext2tmx.py
+
+# Build executables with PyInstaller (onedir mode with _internal folder)
+pip install pyinstaller
+python -m PyInstaller --clean bitext2tmx.spec
+python -m PyInstaller --clean multitext2tmx.spec
+```
+
+---
+
+## 3. Español
+
+Este repositorio contiene dos herramientas modernas, ligeras y multiplataforma para alinear textos paralelos y generar memorias de traducción en formato **TMX 1.4** y hojas de cálculo (**CSV, Excel y LibreOffice/OpenOffice Calc**), tanto a nivel de **segmento** como de **párrafo**:
+
+- **`Bitext2TMX`**: Herramienta clásica para alinear **dos documentos** (origen y destino), diseñada como alternativa directa a la versión en Java (`bitext2tmx`).
+- **`MultiText2TMX`**: Versión multilingüe para alinear **cualquier número de documentos a la vez** (3, 4, 5 o más idiomas) a partir de un idioma *pivot*, con revisión por pares y exportación/importación multiformato.
+
+### 📥 Descarga de ejecutables (Releases)
+No es necesario tener Python instalado para usar los programas. Puedes descargar las versiones ejecutables listas para usar desde la sección de **[Releases]** de este repositorio (distribuciones en modo carpeta con `_internal` para un arranque instantáneo):
+- **Windows:** `Bitext2TMX.exe` / `MultiText2TMX.exe` (mantén la carpeta `_internal` al lado).
+- **macOS:** `Bitext2TMX.app` / `MultiText2TMX.app`.
+  - *Nota para macOS:* como las aplicaciones no están firmadas con un certificado de desarrollador de Apple, ejecuta el archivo **`unlock.command`** incluido junto a cada `.app` (doble clic) antes de abrirlas por primera vez para eliminar la cuarentena de Gatekeeper.
+- **Linux:** Binarios `Bitext2TMX` / `MultiText2TMX` (si es necesario, otorga permisos de ejecución con `chmod +x`).
+
+#### Modelo de detección de idioma FastText (`lid.176.bin`)
+Para utilizar la detección de idioma con **FastText** (recomendada por su velocidad y porque permite reentrenar el modelo fácilmente para dominios específicos o lenguas minoritarias), se necesita el archivo **`lid.176.bin`**. Puedes descargarlo desde:
+- La sección de **[Releases]** de este repositorio, o bien
+- Directamente desde Meta / FastText: <https://dl.fbaipublicfiles.com/fasttext/supervised-models/lid.176.bin>
+
+Coloca el archivo `lid.176.bin` junto al ejecutable/script, o selecciona su ruta manualmente desde la pestaña **`Config`**.
+
+### ✨ Características principales
+- **Soporte nativo de documentos:** Abre directamente archivos de texto plano (`.txt`), Microsoft Word (`.docx`) y LibreOffice/OpenOffice (`.odt`) sin dependencias externas.
+- **Pestaña de configuración (`Config`):**
+  - **Motor de detección de idioma:** Elige entre **`langdetect`** y **`fasttext` (`lid.176.bin`)** con selector de ruta del modelo. Incluye compatibilidad automática con **NumPy 2.x** para evitar errores internos de la librería `fasttext`.
+  - **Segmentación SRX:** Gestiona el archivo de reglas SRX 2.0 (`segment.srx` integrado por defecto). Puedes seleccionar un archivo personalizado en cualquier momento.
+- **Idioma automático editable manualmente:**
+  - Al abrir los archivos, el idioma se detecta automáticamente con el motor configurado.
+  - En **`Bitext2TMX`**, puedes modificar libremente los códigos de idioma en las cajas `Source lang` y `Target lang`.
+  - En **`MultiText2TMX`**, puedes cambiar el idioma de cualquier documento con el botón **`Change lang...`** o haciendo **doble clic** sobre el documento en la lista.
+- **Segmentación avanzada con SRX:** Utiliza un motor SRX 2.0 basado en el algoritmo de diferencia de conjuntos de `MTUOC-segmenter` (`candidate_break_points - non_break_points`) con soporte para expresiones regulares Unicode (`regex`).
+- **Autoalineación semántica con LaBSE (en dos pasadas):**
+  - **Primera pasada:** Programación dinámica para emparejamientos **1:1**, fusiones **2:1** / **1:2** e inserciones/omisiones **1:0** / **0:1**.
+  - **Segunda pasada (solo si quedan huecos):** *Look-ahead* inteligente que resuelve fusiones complejas **1:3, 1:4, 3:1 y 4:1** solo donde hayan quedado celdas sin alinear.
+- **Alineación multilingüe (`MultiText2TMX`):** Añade todos los documentos que quieras, elige un idioma **Pivot**, alinéalos todos a la vez (propagando automáticamente las fusiones y los IDs de párrafo) y revísalos de dos en dos con **`Left view`** y **`Right view`**.
+- **Control de calidad con `Rescore`:**
+  - Verifica el **idioma detectado** de **cada segmento y cada párrafo** con el detector seleccionado en `Config`.
+  - Calcula la **similitud coseno LaBSE** entre origen y destino (en `Bitext2TMX`) o de cada idioma respecto al **pivot** seleccionado (en `MultiText2TMX`).
+  - Muestra los resultados en tiempo real en la tabla principal (`SLang`, `TLang`, `Sim` / `LLang`, `RLang`, `RSim`).
+  - En `MultiText2TMX`, puedes cambiar el **`Pivot`** después de hacer un `Rescore` y volverlo a ejecutar para recalcular todas las similitudes respecto al nuevo pivot.
+- **Exportación en dos niveles (segmentos y párrafos) y reapertura de proyectos:**
+  - **CSV (UTF-8):** Al exportar como `nombre.csv`, genera automáticamente dos archivos: **`nombre-seg.csv`** (alineación por segmentos) y **`nombre-para.csv`** (alineación reconstruida por párrafos).
+  - **Excel (`.xlsx` con `openpyxl`) y LibreOffice/OpenOffice Calc (`.ods` con `odfpy`):** Genera un único archivo con dos pestañas: **`Segments`** y **`Paragraphs`**.
+  - Si se ha ejecutado **`Rescore`**, ambas salidas incluyen automáticamente las columnas de idioma detectado y similitud coseno.
+  - **Abrir proyectos guardados:** Tanto `Bitext2TMX` como `MultiText2TMX` permiten volver a abrir archivos **`.csv`**, **`.xlsx`** y **`.ods`** con **`Open CSV/XLSX/ODS`** para continuar trabajando en una alineación.
+  - **TMX 1.4** (UTF-8) compatible con OmegaT, Trados Studio, MemoQ y otras herramientas TAO.
+- **Botón `Close / New`:** Limpia el proyecto actual para empezar uno nuevo desde cero manteniendo los modelos de **LaBSE** y **FastText** cargados en memoria.
+
+### 🚀 Cómo funciona `Bitext2TMX` (2 documentos)
+1. *(Opcional)* Ve a la pestaña **`Config`** para elegir el detector de idioma (`langdetect` o `fasttext` + ruta a `lid.176.bin`) y el archivo SRX (`segment.srx` por defecto).
+2. Pulsa **`Open files`** y selecciona el archivo de **origen** y el de **destino** (`.txt`, `.docx` o `.odt`), o **`Open CSV/XLSX/ODS`** para retomar un proyecto guardado.
+3. Verifica (y si hace falta modifica manualmente) los idiomas detectados en `Source lang` y `Target lang`.
+4. Pulsa **`Auto-align (LaBSE)`** para reordenar y fusionar automáticamente las filas.
+5. Revisa y ajusta manualmente con `Join with next`, `Split at cursor`, `Insert blank`, `Delete & shift up`, `Apply text`, `Undo`, `Delete row` o `Remove empty rows`.
+6. *(Opcional)* Pulsa **`Rescore`** para verificar el idioma y la similitud coseno de cada segmento y párrafo.
+7. Guarda el resultado con **`Save TMX`** o **`Export CSV/XLSX/ODS`** (genera los niveles de segmentos y párrafos).
+8. Pulsa **`Close / New`** cuando quieras empezar un nuevo proyecto desde cero.
+
+### 🌐 Cómo funciona `MultiText2TMX` (N documentos)
+1. *(Opcional)* Ve a la pestaña **`Config`** para elegir el detector de idioma (`langdetect` o `fasttext` + ruta a `lid.176.bin`) y el archivo SRX.
+2. Pulsa **`Add document(s)...`** para añadir dos o más documentos a la lista (o **`Open CSV/XLSX/ODS`** para retomar un proyecto multilingüe).
+3. Si necesitas cambiar el idioma detectado de algún documento, selecciónalo y pulsa **`Change lang...`** (o haz doble clic en él).
+4. Elige qué documento hará de anclaje en el desplegable **`Pivot (alignment anchor)`**.
+5. Pulsa **`Auto-align ALL (LaBSE)`** para alinear todos los idiomas contra el *pivot* manteniendo sincronizados tanto los segmentos como los párrafos.
+6. Usa **`Left view`** y **`Right view`** para elegir qué par de idiomas quieres revisar o editar en cada momento.
+7. *(Opcional)* Pulsa **`Rescore`** para verificar el idioma y la similitud coseno de cada segmento y párrafo respecto al *pivot* seleccionado.
+8. Guarda el resultado con **`Save TMX`** (TMX 1.4 multilingüe) o **`Export CSV/XLSX/ODS`**.
+
+### 🛠️ Requisitos, ejecución desde el código fuente y compilación
+- **Python 3.10 o superior** (recomendado 3.11) con `tkinter` incluido.
+
+```bash
+# Dependencias básicas (detección con langdetect y segmentación SRX)
+pip install langdetect regex
+
+# Dependencia opcional para detección de idioma con FastText (compatible con NumPy 2.x)
+pip install fasttext-wheel
+
+# Dependencias para la autoalineación y el Rescore con LaBSE
+pip install sentence-transformers numpy
+
+# Dependencias para exportar e importar Excel (.xlsx) y LibreOffice/OpenOffice Calc (.ods)
+pip install openpyxl odfpy
+
+# Ejecutar las aplicaciones
+python bitext2tmx.py
+python multitext2tmx.py
+
+# Generar los ejecutables con PyInstaller (modo onedir con carpeta _internal)
+pip install pyinstaller
+python -m PyInstaller --clean bitext2tmx.spec
+python -m PyInstaller --clean multitext2tmx.spec
+```
