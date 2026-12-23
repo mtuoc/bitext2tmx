@@ -3,3 +3,6 @@ numpy
 langdetect
 regex
 openpyxl
+fasttext-wheel
+openpyxl
+odfpy

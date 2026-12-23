@@ -12,6 +12,7 @@ block_cipher = None
 # 1. Fitxers de dades propis + perfils de langdetect
 datas = [
     ('segment.srx', '.'),
+    # ('lid.176.bin', '.'),  # Descomenta si vols incloure el model FastText dins del paquet
 ]
 datas += collect_data_files('langdetect')
 
@@ -19,22 +20,30 @@ datas += collect_data_files('langdetect')
 hiddenimports = [
     'regex',
     'langdetect',
+    'fasttext',
+    'fasttext_pybind',
+    'openpyxl',
+    'odf',
+    'odf.opendocument',
+    'odf.table',
+    'odf.text',
+    'odf.teletype',
+    'csv',
     'xml.etree.ElementTree',
     'xml.dom.minidom',
     'xml.sax.saxutils',
     'zipfile',
-    'csv',
-    'openpyxl',
     'torch._C',
     'torch.nn',
     'torch.nn.functional',
 ]
 hiddenimports += collect_submodules('langdetect')
 hiddenimports += collect_submodules('openpyxl')
+hiddenimports += collect_submodules('odf')
 
 binaries = []
 
-# 3. Incloure paquets de ML i exportació complets (codi, binaris i submòduls)
+# 3. Incloure paquets de ML, detecció i exportació complets (codi, binaris i submòduls)
 ml_packages = (
     'sentence_transformers',
     'transformers',
@@ -51,7 +60,9 @@ ml_packages = (
     'fsspec',
     'filelock',
     'certifi',
+    'fasttext',
     'openpyxl',
+    'odf',
 )
 
 for pkg in ml_packages:
@@ -89,7 +100,10 @@ meta_packages = (
     'fsspec',
     'sympy',
     'networkx',
+    'fasttext',
+    'fasttext-wheel',
     'openpyxl',
+    'odfpy',
 )
 
 for pkg in meta_packages:
@@ -162,4 +176,3 @@ if sys.platform == 'darwin':
         icon=None,
         bundle_identifier='net.sf.multitext2tmx.python',
     )
-
